@@ -1,0 +1,34 @@
+# G304 Manager udev rules for Logitech G304/G305 wireless gaming mouse
+# Install to: /etc/udev/rules.d/99-g304-manager.rules
+# Then run: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# LIGHTSPEED USB receiver (VID: 046d, PID: c539)
+# TAG+="uaccess" allows the currently logged-in console user access without plugdev group
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c539", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+# LIGHTSPEED receiver variant 2
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53a", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+# LIGHTSPEED receiver variant seen on NixOS with G305 paired device node
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53f", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+# G304/G305 in wired mode
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="4074", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+# USB interface for the receiver
+SUBSYSTEM=="usb", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c539", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+SUBSYSTEM=="usb", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53a", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+SUBSYSTEM=="usb", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53f", \
+    GROUP="input", MODE="0660", TAG+="uaccess"
+
+# hiddev interface fallback
+KERNEL=="hiddev*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c539", \
+    GROUP="input", MODE="0660"

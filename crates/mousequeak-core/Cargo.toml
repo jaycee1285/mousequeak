@@ -1,0 +1,25 @@
+[package]
+name = "mousequeak-core"
+description = "Logitech G305 mouse HID protocol + device worker (mousequeak core)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "mousequeak_core"
+
+[features]
+# Exposes test fixtures (e.g. sample_settings) to dependent crates' tests.
+fixtures = []
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+rustix.workspace = true
+ureq.workspace = true
+serde_json.workspace = true
+# Bindings only (no C build) — NETLINK_KOBJECT_UEVENT socket for hotplug detect.
+libc = "0.2"
+# Linux event forwarding and uinput; independent of HID++ onboard profiles.
+evdev = "0.13"

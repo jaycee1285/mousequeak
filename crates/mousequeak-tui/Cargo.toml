@@ -1,0 +1,21 @@
+[package]
+name = "mousequeak-tui"
+description = "Terminal UI for configuring Logitech G305 mice (mousequeak)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "mousequeak"
+
+[[bin]]
+name = "mousequeak"
+path = "src/main.rs"
+
+[dependencies]
+ratatui.workspace = true
+anyhow.workspace = true
+mousequeak-core.workspace = true
+
+[dev-dependencies]
+# fixtures feature exposes mousequeak_core::proto::block::sample_settings to tests.
+mousequeak-core = { workspace = true, features = ["fixtures"] }
