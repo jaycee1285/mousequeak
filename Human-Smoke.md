@@ -37,6 +37,6 @@ Record the exact remapping status line if a step fails.
 
 ## Installed NixOS command — 2026-11-28
 
-- [ ] After `nrs`, `mousequeak` opens the installed TUI from PATH.
+- [ ] After `nrs`, `sqk` opens the installed TUI from PATH.
 - [ ] A Host mapping activates without the test launcher or a sudo prompt.
   Replug once after the first switch if the receiver still has old permissions.

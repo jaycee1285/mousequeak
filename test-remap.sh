@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-binary="$PWD/target/debug/mousequeak"
+binary="$PWD/target/debug/sqk"
 if [[ ! -x "$binary" ]]; then
     nix-shell --run 'cargo build -p mousequeak-tui'
 fi

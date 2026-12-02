@@ -37,14 +37,14 @@
         meta = {
           description = "Logitech G305 DPI and host button remapping in a terminal";
           license = pkgs.lib.licenses.mit;
-          mainProgram = "mousequeak";
+          mainProgram = "sqk";
           platforms = [ system ];
         };
       };
 
       apps.${system}.default = {
         type = "app";
-        program = "${self.packages.${system}.default}/bin/mousequeak";
+        program = "${self.packages.${system}.default}/bin/sqk";
       };
 
       # John's NixOS user already belongs to input. Keep runtime access in udev

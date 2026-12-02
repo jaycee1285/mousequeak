@@ -6,7 +6,7 @@ the existing `input` group access to the G305 hidraw/event nodes and uinput.
 The early rule number also allows active-seat `uaccess` processing. Config's
 existing G305 hidraw rules can coexist with this package's rules.
 
-`test-remap.sh` remains a development fallback; the installed `mousequeak`
+`test-remap.sh` remains a development fallback; the installed `sqk`
 command uses these persistent permissions instead.
 
 The copied `99-logitech-g305.rules` file is useful for comparing against Mouse

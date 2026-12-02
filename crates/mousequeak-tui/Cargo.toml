@@ -5,10 +5,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-default-run = "mousequeak"
+default-run = "sqk"
 
 [[bin]]
-name = "mousequeak"
+name = "sqk"
 path = "src/main.rs"
 
 [dependencies]

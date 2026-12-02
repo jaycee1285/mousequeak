@@ -52,25 +52,25 @@ Adapted from Mouser's MIT-licensed Linux event-remapping pattern; see
 
 ## NixOS installation
 
-The app has an `mdt`-style Rust flake. `~/repos/config` consumes the local Git
-repo as its `mousequeak` input, follows config's existing nixpkgs pin, installs
-the package through Home Manager, and imports its NixOS module for the G305
+The app has an `mdt`-style Rust flake. `~/repos/config` consumes
+`github:jaycee1285/mousequeak` as its `mousequeak` input, follows config's existing
+nixpkgs pin, installs the package through Home Manager, and imports its NixOS module for the G305
 hidraw/input permissions and uinput module. John's user already belongs to the
 `input` group used by these rules.
 
 After a configuration switch, launch it with:
 
 ```bash
-mousequeak
+sqk
 ```
 
 Replug the receiver after the first switch if its existing node still has the
 old permissions. The packaged app uses udev permissions, so it needs neither
 the test launcher nor sudo during normal use. Mappings still last until quit.
 
-The local Git input keeps the app private and excludes `target/` from Nix's
-source snapshot. After committing future app changes, refresh only this input
-with `nix flake update mousequeak --flake path:/home/john/repos/config`, then
+The GitHub input pins a committed source snapshot. After committing and pushing
+future app changes, refresh only this input with
+`nix flake update mousequeak --flake path:/home/john/repos/config`, then
 use the usual `nrs` switch. An unchanged package is reused from the Nix store.
 
 Standalone build: `nix build path:/home/john/repos/logitray/mousequeak`.
